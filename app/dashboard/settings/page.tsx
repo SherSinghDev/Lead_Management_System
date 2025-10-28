@@ -9,7 +9,7 @@ export default function SettingsPage() {
   const [status, setStatus] = useState({ meta: null, google: null, website: null })
   const [loading, setLoading] = useState({ meta: false, google: false, website: false })
 
-  const handleTest = async (type:any) => {
+  const handleTest = async (type: any) => {
     try {
       setLoading((prev) => ({ ...prev, [type]: true }))
       setStatus((prev) => ({ ...prev, [type]: null }))
@@ -32,6 +32,8 @@ export default function SettingsPage() {
       setLoading((prev) => ({ ...prev, [type]: false }))
     }
   }
+
+
 
   return (
     <div className="space-y-8">
@@ -117,9 +119,15 @@ export default function SettingsPage() {
 
 /* Reusable Component for API Cards */
 
-interface obj1 { title:any, description:any, placeholder:any, onTest:any, status:any, loading:any }
+interface obj1 { title: any, description: any, placeholder: any, onTest: any, status: any, loading: any }
 
-function ApiCard({ title, description, placeholder, onTest, status, loading }:obj1) {
+function ApiCard({ title, description, placeholder, onTest, status, loading }: obj1) {
+  const handleSave = async () => {
+    alert("Api Settings saved successfully!")
+    localStorage.setItem(title, JSON.stringify(value))
+  }
+  let myVal = localStorage?.getItem(title) || ""
+  let [value, setValue] = useState(myVal)
   return (
     <div className="border rounded-lg p-4 bg-secondary/30 hover:bg-secondary/50 transition">
       <h3 className="text-lg font-semibold text-primary">{title}</h3>
@@ -127,12 +135,14 @@ function ApiCard({ title, description, placeholder, onTest, status, loading }:ob
 
       <div className="space-y-2">
         <input
+          onChange={(e: any) => setValue(e.target.value)}
+          value={value}
           type="text"
           placeholder={placeholder}
           className="w-full border rounded-md p-2 text-sm focus:ring focus:ring-primary/20"
         />
         <div className="flex gap-2 mt-3">
-          <button className="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary/90 transition">
+          <button onClick={handleSave} className="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary/90 transition">
             Save
           </button>
           <button
